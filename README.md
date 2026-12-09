@@ -55,5 +55,18 @@ Team Member + Role
 
 Bailey Nichols - Design/UI Lead | CEO
 
-## Project Status
-This project is currently in the system designs and implementation process. Requirements, project-selection and the planning stage have been finished. Testing will be completed in the future.
+## Final Project Status
+TechConnect is a working React prototype for booking tech support in senior-living communities. The demo covers UC-1 (book an appointment), UC-2 (reschedule it), and rejection of a duplicate request for the same provider and time (REQ-10).
+
+### Run locally
+From the folder containing package.json, run:
+
+    npm ci
+    npm run dev
+
+Open the localhost link printed in the terminal. Use the seeded demo date, December 1, 2026, and choose Tech Support Specialist 1. Book 9:00 a.m., move it to 9:30 a.m. in My Appointments, then try to book 9:30 a.m. again.
+
+### Testing and limitations
+I ran 10 booking-rule tests against commit `135b2bc`: 10 passed, 0 failed. The boundary test accepts an 11:30 a.m. start and rejects a noon start because the provider’s window closes at noon.
+
+The prototype stores requests in the browser. Real sign-in, a shared database, and automated reminders are not implemented.
